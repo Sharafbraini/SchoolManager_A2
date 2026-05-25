@@ -1,0 +1,61 @@
+@model IEnumerable<SchoolManager_A2.Models.Courses>
+
+@{
+    ViewData["Title"] = "Courses";
+}
+
+<h1>Courses List</h1>
+
+<p>
+    <a class="btn btn-success" asp-action="Create">Create New</a>
+</p>
+<form asp-controller="Courses" asp-action="Index" class="mb-3">
+    <div class="form-group">
+        <label for="SearchCrsTitle">Course Title:</label>
+        <input type="text" name="SearchCrsTitle" class="form-control d-inline w-50" />
+        <button type="submit" class="btn btn-primary">Filter</button>
+    </div>
+
+</form>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Title)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Description)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Credits)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DateCreated)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.Title)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Description)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Credits)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.DateCreated)
+            </td>
+    <td> 
+        <a class="btn btn-primary btn-sm" asp-action="Edit" asp-route-id="@item.Id">Edit</a> | 
+        <a class="btn btn-info btn-sm" asp-action="Details" asp-route-id="@item.Id">Details</a> | 
+        <a class="btn btn-danger btn-sm" asp-action="Delete" asp-route-id="@item.Id">Delete</a> 
+    </td> 
+        </tr>
+}
+    </tbody>
+</table>
